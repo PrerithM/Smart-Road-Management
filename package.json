@@ -1,0 +1,25 @@
+{
+  "name": "pothole-tracker-bot",
+  "version": "1.0.0",
+  "description": "AI-Powered WhatsApp Pothole Tracking Bot and Analytical Municipal Dashboard built with Cloudflare Workers, KV, R2, and Google Gemini AI.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node test_bot.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "keywords": [
+    "cloudflare-workers",
+    "whatsapp-bot",
+    "gemini-ai",
+    "pothole-detection",
+    "smart-city",
+    "civic-tech"
+  ],
+  "author": "Prerith M",
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^3.100.0"
+  }
+}
