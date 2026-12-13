@@ -1,15 +1,14 @@
 <div align="center">
 
-<img src="./docs/assets/banner.png" alt="Pothole Tracker Bot Banner" width="480" />
+<img src="./brand/pothole-tracker-horizontal.svg" alt="Pothole Tracker" width="420" />
 
-# Pothole Tracker Bot
-
-**AI-Powered Road Hazard Reporting via WhatsApp & Analytical Municipal Dashboard**
+**AI-Powered Road Hazard Reporting & Municipal Accountability Platform**
 
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
-[![Google Gemini](https://img.shields.io/badge/Google%20Gemini-Vision%20AI-8E75C2?logo=google&logoColor=white)](https://deepmind.google/technologies/gemini/)
-[![WhatsApp Cloud API](https://img.shields.io/badge/WhatsApp-Cloud%20API-25D366?logo=whatsapp&logoColor=white)](https://developers.facebook.com/docs/whatsapp/cloud-api)
-[![Leaflet](https://img.shields.io/badge/Leaflet-Map%20Dashboard-199900?logo=leaflet&logoColor=white)](https://leafletjs.com/)
+[![Cloudflare D1](https://img.shields.io/badge/Cloudflare-D1-F38020?logo=cloudflare&logoColor=white)](https://developers.cloudflare.com/d1/)
+[![Cloudflare R2](https://img.shields.io/badge/Cloudflare-R2-F38020?logo=cloudflare&logoColor=white)](https://developers.cloudflare.com/r2/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![Google Gemini](https://img.shields.io/badge/Google%20Gemini-Vision%20AI-8E75C2?logo=google&logoColor=white)](https://ai.google.dev/)
 
 </div>
 
@@ -17,222 +16,136 @@
 
 ## Overview
 
-**Pothole Tracker Bot** is a serverless civic-tech solution that streamlines public infrastructure maintenance. Citizens report road damage by sharing a photo and GPS location directly through WhatsApp. 
+**Smart Road Management (Pothole Tracker)** is a serverless civic-tech platform for reporting, triaging, and resolving road surface hazards. Citizens submit geotagged road photos through a web interface, which are analyzed by **Google Gemini Vision AI** to quantify damage and compute a standardized **Pothole Severity Index (PSI)**.
 
-The backend automatically:
-1. Processes the image using **Google Gemini Vision AI** to quantify potholes by severity (low, medium, high).
-2. Calculates a standardized **Pothole Severity Index (PSI)** and assigns a structural road quality grade (`AAA` through `C / Failed`).
-3. Links the defect to the contractor responsible for the road segment, dynamically adjusting contractor accountability metrics.
-4. Aggregates data in a real-time **Municipal Operations Dashboard** with interactive maps and resolution tracking.
+Reports are mapped to responsible road segments and contractors, tracked through a four-stage lifecycle (`Reported` -> `Verified` -> `Scheduled` -> `Fixed`), and surfaced in an interactive municipal operations dashboard.
 
----
-
-## Architecture & Data Flow
+## Architecture
 
 ```mermaid
 sequenceDiagram
-    actor Citizen as Citizen (WhatsApp)
-    participant WA as WhatsApp Cloud API
-    participant Worker as Cloudflare Worker
-    participant Gemini as Google Gemini AI
-    participant KV as Cloudflare KV Store
-    actor CityAdmin as Municipal Staff (Dashboard)
+    actor Citizen
+    participant Web as Next.js Web App (Cloudflare Assets)
+    participant Worker as Cloudflare Worker (src/)
+    participant Gemini as Google Gemini Vision AI
+    participant D1 as Cloudflare D1 (SQLite)
+    participant R2 as Cloudflare R2
+    participant Resend as Resend Email
 
-    Citizen->>WA: Sends GPS Pin & Road Photo
-    WA->>Worker: Webhook Event (POST /)
-    Worker->>Gemini: Analyze Road Surface Image
-    Gemini-->>Worker: Pothole Counts & Severity Breakdown
-    Worker->>Worker: Compute PSI Score & Contractor Rating Impact
-    Worker->>KV: Persist Report (Coordinates, PSI, Contractor, Status)
-    Worker->>WA: Send Confirmation & Severity Report to Citizen
-    CityAdmin->>Worker: Access Dashboard (GET /dashboard)
-    Worker->>KV: Fetch All Active Incident Reports
-    KV-->>CityAdmin: Render Interactive Map & Action Table
-    CityAdmin->>Worker: Resolve Issue (POST /api/reports/resolve)
-    Worker->>KV: Update Incident Status to Resolved
+    Citizen->>Web: Upload road photo & GPS location
+    Web->>Worker: POST /api/reports
+    Worker->>Gemini: Analyze road surface & count potholes
+    Gemini-->>Worker: Severity (High/Medium/Low) & PSI
+    Worker->>R2: Store hazard image
+    Worker->>D1: Persist report, timeline & contractor impact
+    Worker->>Resend: Send confirmation email (optional)
+    Worker-->>Web: Return report ID & analysis
 ```
-
----
 
 ## Key Features
 
-- **Zero-Friction Citizen Reporting**: No app installation or account sign-up. Citizens interact through everyday WhatsApp chats by dropping a location pin and snapping a photo.
-- **Multimodal AI Damage Quantification**: Uses Google Gemini multimodal vision model (`gemini-3.1-flash-lite`) to classify potholes into `low`, `medium`, and `high` severity.
-- **Pothole Severity Index (PSI)**: Standardized formula calculating severity per road segment:
-  $$\text{PSI} = \frac{(W_{\text{low}} \times N_{\text{low}}) + (W_{\text{medium}} \times N_{\text{medium}}) + (W_{\text{high}} \times N_{\text{high}})}{\text{Road Length (m)}} \times 100$$
-- **Contractor Accountability System**: Maps reported coordinates to responsible infrastructure contractors, degrading ratings for high-severity defects and influencing public tender eligibility.
-- **Interactive Web Dashboard**: Built-in Leaflet map interface with severity color coding, filtering, and single-click resolution management.
-
-<div align="center">
-  <img src="./docs/assets/dashboard-preview.png" alt="Municipal Analytical Dashboard Preview" width="850" />
-</div>
-
----
-
-## Road Quality Grading Scale
-
-Road distress is classified across standardized grades based on the calculated PSI:
-
-| Grade | Quality Rating | Severity Range | Priority Action |
-|:-----:|:--------------:|:--------------:|:----------------|
-| **AAA** | Exceptional | $< 2$ | Routine inspection |
-| **AA** | Excellent | $2 - 4.9$ | Monitored |
-| **A** | Good | $5 - 9.9$ | Preventive maintenance |
-| **BBB** | Adequate | $10 - 19.9$ | Maintenance backlog |
-| **BB** | Speculative | $20 - 34.9$ | Scheduled patching |
-| **B** | Poor | $35 - 49.9$ | Priority repair |
-| **CCC** | Very Poor | $50 - 74.9$ | High-priority patching |
-| **CC** | Extremely Poor | $75 - 99.9$ | Urgent hazard remediation |
-| **C** | Failed | $\ge 100$ | Immediate emergency reconstruction |
-
----
+- **AI-Powered Damage Quantification**: Uses Google Gemini Vision AI (with Cloudflare Workers AI fallback) to detect road surfaces, count potholes by severity (`Low`, `Medium`, `High`), and calculate a **Pothole Severity Index (PSI)**.
+- **Interactive Map & Public Tracker**: Built with Next.js 16, React 19, Tailwind CSS v4, and Leaflet for browsing active hazards, upvoting reports, and viewing resolution timelines.
+- **Contractor Accountability**: Links reports to road segments and contractors in Cloudflare D1, dynamically updating contractor ratings (`AAA` through `C`) and resolution metrics.
+- **Municipal Operations Dashboard**: Password-protected admin workflow for verifying, scheduling, and marking reports as fixed, with automated status update emails via Resend.
+- **Edge-Native Storage & Security**: Uses Cloudflare D1 for relational data, Cloudflare R2 for image storage, IP-based rate limiting, and optional Cloudflare Turnstile verification.
 
 ## Tech Stack
 
-- **Runtime**: [Cloudflare Workers](https://workers.cloudflare.com/) (Edge V8 serverless runtime)
-- **Data Persistence**: [Cloudflare KV](https://developers.cloudflare.com/kv/) (Distributed low-latency key-value storage)
-- **Storage**: [Cloudflare R2](https://developers.cloudflare.com/r2/) (Object storage for road imagery)
-- **AI Vision Engine**: [Google Gemini AI API](https://ai.google.dev/) (Structured JSON response vision model)
-- **Messaging Integration**: [Meta WhatsApp Cloud API](https://developers.facebook.com/docs/whatsapp/cloud-api)
-- **Frontend / Visualization**: Vanilla JavaScript, CSS3, and [Leaflet.js](https://leafletjs.com/)
-
----
+| Layer | Technology |
+| :--- | :--- |
+| **Frontend** | Next.js 16 (Static Export), React 19, Tailwind CSS v4, Leaflet |
+| **Backend** | Cloudflare Workers (`src/index.js`, `src/api.js`) |
+| **Database** | Cloudflare D1 (`schema.sql`, `src/db.js`) |
+| **Object Storage** | Cloudflare R2 (`POTHOLE_R2`) |
+| **AI Vision** | Google Gemini API & Cloudflare Workers AI (`AI` binding) |
+| **Email & Security** | Resend (`src/email.js`), Cloudflare Turnstile |
 
 ## Project Structure
 
 ```text
 .
-├── docs/
-│   └── assets/                     # Visual assets & dashboard previews
-├── Documentation/
-│   ├── PROJECT_DOCUMENTATION.md    # Detailed technical specs & formulas
-│   └── Pothole Tracker Documentation.pdf
-├── src/
-│   ├── api.js                      # Gemini AI multimodal prompt & schema
-│   ├── dashboard.js                # HTML / CSS / Leaflet dashboard renderer
-│   ├── db.js                       # Cloudflare KV data access methods
-│   └── index.js                    # Worker entrypoint, WhatsApp webhook & router
-├── test_bot.mjs                    # End-to-end integration and unit tests
-├── wrangler.toml                   # Cloudflare Workers configuration & bindings
-├── package.json                    # Project metadata and npm scripts
-└── .dev.vars.example               # Template for local environment secrets
+├── brand/              # Brand guidelines and SVG logo assets
+├── docs/               # Documentation and visual assets
+├── scripts/            # Utility scripts
+├── src/                # Cloudflare Worker backend (API, D1 queries, email)
+├── tests/              # Bot and end-to-end database tests
+├── web/                # Next.js frontend application (exports to web/out/)
+├── schema.sql          # Cloudflare D1 database schema
+├── seed.sql            # Sample seed data
+├── seed-100.sql        # Extended 100-record seed dataset
+└── wrangler.toml       # Cloudflare Workers, D1, R2, AI, and Assets config
 ```
-
----
 
 ## Getting Started
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) v18 or newer
-- [Cloudflare Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/)
-- A [Meta for Developers](https://developers.facebook.com/) app configured with WhatsApp Cloud API
-- A [Google AI Studio](https://aistudio.google.com/) Gemini API key
+- Node.js 20+
+- [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/) (`npm install` includes it as a dev dependency)
+- A [Google Gemini API key](https://aistudio.google.com/)
 
-### 1. Installation
-
-Clone the repository and install development dependencies:
+### 1. Install Dependencies
 
 ```bash
-git clone https://github.com/PrerithM/Pothole-Tracker-Bot.git
-cd Pothole-Tracker-Bot
 npm install
+cd web && npm install && cd ..
 ```
 
-### 2. Environment Configuration
+### 2. Configure Environment Variables
 
-Copy the sample environment variables:
+Copy `.dev.vars.example` to `.dev.vars` and fill in your credentials:
 
 ```bash
 cp .dev.vars.example .dev.vars
 ```
 
-Edit `.dev.vars` with your respective credentials:
-
-```ini
-WHATSAPP_ACCESS_TOKEN="your_meta_system_user_access_token"
-GEMINI_API_KEY="your_google_gemini_api_key"
-```
-
-Configure `wrangler.toml` with your WhatsApp phone number identifier, verify token, and Cloudflare KV namespace ID:
-
-```toml
-name = "pothole-tracker"
-main = "src/index.js"
-compatibility_date = "2024-04-03"
-
-[vars]
-WHATSAPP_PHONE_NUMBER_ID = "YOUR_PHONE_NUMBER_ID"
-WHATSAPP_VERIFY_TOKEN = "your_chosen_verification_token"
-
-[[kv_namespaces]]
-binding = "POTHOLE_KV"
-id = "YOUR_KV_NAMESPACE_ID"
+```env
+GEMINI_API_KEY="your_gemini_api_key_here"
+DASHBOARD_PASSWORD="your_secure_dashboard_password"
+TURNSTILE_SECRET_KEY=""
+RESEND_API_KEY=""
 ```
 
 > [!NOTE]
-> Ensure `.dev.vars` is never checked into source control. It is ignored by default in `.gitignore`.
+> `TURNSTILE_SECRET_KEY` and `RESEND_API_KEY` are optional for local development.
 
----
+### 3. Initialize Local D1 Database
 
-## Running Tests
-
-The test suite validates webhook verification, WhatsApp message routing, state machine transitions, Gemini inference parsers, and dashboard resolution endpoints without making external network calls:
+Apply the schema and seed data to your local D1 instance:
 
 ```bash
-npm test
+npx wrangler d1 execute pothole-tracker-db --local --file=./schema.sql
+npx wrangler d1 execute pothole-tracker-db --local --file=./seed.sql
 ```
 
----
+### 4. Build Frontend & Run Locally
 
-## Local Development
-
-Start the Cloudflare Workers local emulation server:
+Build the static Next.js export into `web/out/` and start the Cloudflare Worker dev server:
 
 ```bash
+cd web && npm run build && cd ..
 npm run dev
 ```
 
-The analytical dashboard will be accessible at `http://localhost:8787/dashboard`.
+> [!TIP]
+> For frontend-only hot-reloading, run `npm run dev` inside `web/` on port `3000`.
 
----
+## Testing & Deployment
 
-## Deployment
-
-Deploy the worker to the Cloudflare global network:
+Run the test suite:
 
 ```bash
+npm test
+npm run test:e2e
+```
+
+Deploy to Cloudflare Workers (ensure `web/out/` is freshly built first):
+
+```bash
+cd web && npm run build && cd ..
 npm run deploy
 ```
 
-Set secret environment variables on the deployed worker:
-
-```bash
-npx wrangler secret put WHATSAPP_ACCESS_TOKEN
-npx wrangler secret put GEMINI_API_KEY
-```
-
-> [!TIP]
-> After deployment, configure the **Webhook URL** in the Meta WhatsApp App dashboard to `https://<your-worker>.<your-subdomain>.workers.dev` and match the **Verify Token** set in `wrangler.toml`.
-
----
-
-## WhatsApp Interaction Guide
-
-| Action | User Input | Bot Response |
-|:---|:---|:---|
-| **Start / Welcome** | `hi` or `hello` | Displays instructions on how to submit a pothole report. |
-| **Help Menu** | `help` | Detailed guide on sending location pins and photos. |
-| **Grade Reference** | `grades` | Explains the PSI grade ratings (`AAA` through `C`). |
-| **Summary of Reports** | `report` | Lists active issues recorded under the user's phone number. |
-| **Submit Incident** | Send **Location Pin** followed by a **Photo** | Confirms location, evaluates image with Gemini AI, stores incident, and returns PSI severity + contractor status. |
-
----
-
-## API Endpoints
-
-- **`GET /` or `GET /dashboard`**: Serves the municipal map and reporting dashboard.
-- **`GET /api/reports`**: Returns a JSON array of all active and resolved reports.
-- **`POST /api/reports/resolve`**: Marks a report as resolved. Accepts `{ "id": "<report_id>" }`.
-- **`GET /` (with Hub params)**: WhatsApp webhook verification handshake.
-- **`POST /`**: Ingests WhatsApp webhook event payloads.
+> [!IMPORTANT]
+> Before your first production deployment, apply `schema.sql` to your remote D1 database (`--remote`) and set production secrets using `npx wrangler secret put <KEY>`.
