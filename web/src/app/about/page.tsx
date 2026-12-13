@@ -1,5 +1,24 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { PublicNav } from "@/components/ui/PublicNav";
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Learn how Smart Road Management combines citizen road reporting, AI PSI severity grading, and municipal contractor tracking.",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About | Smart Road Management",
+    description:
+      "Learn how Smart Road Management combines citizen road reporting, AI PSI severity grading, and municipal contractor tracking.",
+    url: "/about",
+  },
+  twitter: {
+    title: "About | Smart Road Management",
+    description:
+      "Learn how Smart Road Management combines citizen road reporting, AI PSI severity grading, and municipal contractor tracking.",
+  },
+};
 
 export default function AboutPage() {
   return (

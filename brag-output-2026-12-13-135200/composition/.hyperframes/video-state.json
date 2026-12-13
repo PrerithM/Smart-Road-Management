@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "historyId": "ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71",
+  "currentRevision": "a2e6661b-b3da-40c2-99c3-8daa9d162a24",
+  "pendingChanges": false,
+  "files": {
+    "assets/images/pothole-tracker-horizontal.svg": {
+      "hash": "0c60560d46326bca0997fa0f94e9f230714780e8d1e50f9ae97e8688d70f6a8d",
+      "content": "/Users/prerithm/.cache/hyperframes/history/ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71/blobs/0c/0c60560d46326bca0997fa0f94e9f230714780e8d1e50f9ae97e8688d70f6a8d"
+    },
+    "assets/sfx/casino/card-slide-1.ogg": {
+      "hash": "006cf9822d15d7063f8899e56041f41646df30adb6fbd8b974ee5d5420012690",
+      "content": "/Users/prerithm/.cache/hyperframes/history/ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71/blobs/00/006cf9822d15d7063f8899e56041f41646df30adb6fbd8b974ee5d5420012690"
+    },
+    "assets/sfx/impact/impactBell_heavy_000.ogg": {
+      "hash": "94b8bb5f2d43ab65e4bcc32b28562416e9bc2c51d9fd4be1e333660ee52f977f",
+      "content": "/Users/prerithm/.cache/hyperframes/history/ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71/blobs/94/94b8bb5f2d43ab65e4bcc32b28562416e9bc2c51d9fd4be1e333660ee52f977f"
+    },
+    "assets/sfx/interface/bong_001.ogg": {
+      "hash": "d21d0f0b782445db579d11e2506b24cd1ac9d664ee33aeaf807761aa7b6fd710",
+      "content": "/Users/prerithm/.cache/hyperframes/history/ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71/blobs/d2/d21d0f0b782445db579d11e2506b24cd1ac9d664ee33aeaf807761aa7b6fd710"
+    },
+    "assets/sfx/interface/click_003.ogg": {
+      "hash": "2fa929138bc3a0f432696588f66eac94b8f6d463905ec8808c6461ce4b054292",
+      "content": "/Users/prerithm/.cache/hyperframes/history/ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71/blobs/2f/2fa929138bc3a0f432696588f66eac94b8f6d463905ec8808c6461ce4b054292"
+    },
+    "assets/sfx/interface/switch_007.ogg": {
+      "hash": "eeaf60c2abc7e1b715e2b032401bcbf6b3753b77f96b238f861a034a75515967",
+      "content": "/Users/prerithm/.cache/hyperframes/history/ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71/blobs/ee/eeaf60c2abc7e1b715e2b032401bcbf6b3753b77f96b238f861a034a75515967"
+    },
+    "assets/ui/ui-contractors.png": {
+      "hash": "daee3f8862f453fb01f966518af0f99f87c2251750d735aabf53c5f4deb2a578",
+      "content": "/Users/prerithm/.cache/hyperframes/history/ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71/blobs/da/daee3f8862f453fb01f966518af0f99f87c2251750d735aabf53c5f4deb2a578"
+    },
+    "assets/vo/vo-2.wav": {
+      "hash": "26b41cdc5c9bd9717c4b4109134ca43c1f42995635d194de1dbdd8d238f5b37a",
+      "content": "/Users/prerithm/.cache/hyperframes/history/ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71/blobs/26/26b41cdc5c9bd9717c4b4109134ca43c1f42995635d194de1dbdd8d238f5b37a"
+    },
+    "assets/vo/vo-3.wav": {
+      "hash": "fb542f292133ba9a01034067f7f9c244e832b6c6129bd1da6d5b1d8701ce572d",
+      "content": "/Users/prerithm/.cache/hyperframes/history/ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71/blobs/fb/fb542f292133ba9a01034067f7f9c244e832b6c6129bd1da6d5b1d8701ce572d"
+    },
+    "assets/vo/vo-4.wav": {
+      "hash": "05655b45edadfa044d302bef969c0859857fe49160dff88b9c987a6ed17c7bfe",
+      "content": "/Users/prerithm/.cache/hyperframes/history/ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71/blobs/05/05655b45edadfa044d302bef969c0859857fe49160dff88b9c987a6ed17c7bfe"
+    },
+    "assets/vo/vo-5.wav": {
+      "hash": "bf7628608caf72fdd1ff51adc359b6dd9c70c695047ebf3fa99cbe8c3d3740dc",
+      "content": "/Users/prerithm/.cache/hyperframes/history/ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71/blobs/bf/bf7628608caf72fdd1ff51adc359b6dd9c70c695047ebf3fa99cbe8c3d3740dc"
+    },
+    "assets/vo/vo-6.wav": {
+      "hash": "829f4e01db4d54108313b693c72258ca9f1b687f282db53c01f14d191279623f",
+      "content": "/Users/prerithm/.cache/hyperframes/history/ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71/blobs/82/829f4e01db4d54108313b693c72258ca9f1b687f282db53c01f14d191279623f"
+    },
+    "assets/vo/vo-7.wav": {
+      "hash": "faf669a1b890c3cea3811cea510be43e9b30ade7747dba94422b41425f62c0c3",
+      "content": "/Users/prerithm/.cache/hyperframes/history/ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71/blobs/fa/faf669a1b890c3cea3811cea510be43e9b30ade7747dba94422b41425f62c0c3"
+    },
+    "assets/vo/vo-8.wav": {
+      "hash": "e90e0c3af0b7c1b1e46041e1fa17ebe1f2926f792c29f42f99b8aab31f463fd1",
+      "content": "/Users/prerithm/.cache/hyperframes/history/ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71/blobs/e9/e90e0c3af0b7c1b1e46041e1fa17ebe1f2926f792c29f42f99b8aab31f463fd1"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "/Users/prerithm/.cache/hyperframes/history/ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "a0729d19ce35a9fcbde946eabdbd079a566ba761ea12e9e2af58ca1e25c53707",
+      "content": "/Users/prerithm/.cache/hyperframes/history/ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71/blobs/a0/a0729d19ce35a9fcbde946eabdbd079a566ba761ea12e9e2af58ca1e25c53707"
+    },
+    "meta.json": {
+      "hash": "60c7067c85454a93aed14b2c879ef96288fefe70888118622ad6b9b2b2d508c5",
+      "content": "/Users/prerithm/.cache/hyperframes/history/ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71/blobs/60/60c7067c85454a93aed14b2c879ef96288fefe70888118622ad6b9b2b2d508c5"
+    },
+    "assets/images/bengaluru-road-hazard.png": {
+      "hash": "f572cde4b61ce51b1f427f53aec681fc9e7b4e597185ad9086aff73d910b252f",
+      "content": "/Users/prerithm/.cache/hyperframes/history/ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71/blobs/f5/f572cde4b61ce51b1f427f53aec681fc9e7b4e597185ad9086aff73d910b252f"
+    },
+    "assets/images/sample-road.png": {
+      "hash": "ebff8dcfcd503e81a5aa89f5cbc1a9a619c4563dea80268777ff713760820738",
+      "content": "/Users/prerithm/.cache/hyperframes/history/ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71/blobs/eb/ebff8dcfcd503e81a5aa89f5cbc1a9a619c4563dea80268777ff713760820738"
+    },
+    "assets/music/happy-beats-business-moves-vol-10-by-ende-dot-app.mp3": {
+      "hash": "f9912f2c962ada1e579f5ccc5a7d854d67e5e81ee96a7dd8c885a8480ae58d09",
+      "content": "/Users/prerithm/.cache/hyperframes/history/ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71/blobs/f9/f9912f2c962ada1e579f5ccc5a7d854d67e5e81ee96a7dd8c885a8480ae58d09"
+    },
+    "assets/ui/ui-map-selected.png": {
+      "hash": "339a378ae863c973c3100c2f540a6c5e6f0f187094be50dc6e3712f3fdfb102a",
+      "content": "/Users/prerithm/.cache/hyperframes/history/ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71/blobs/33/339a378ae863c973c3100c2f540a6c5e6f0f187094be50dc6e3712f3fdfb102a"
+    },
+    "assets/ui/ui-map.png": {
+      "hash": "9b5df7dc088a01b65c65b8c42c5306130c16bb3c3314b9db4c4c1c58897b25e4",
+      "content": "/Users/prerithm/.cache/hyperframes/history/ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71/blobs/9b/9b5df7dc088a01b65c65b8c42c5306130c16bb3c3314b9db4c4c1c58897b25e4"
+    },
+    "assets/ui/ui-report.png": {
+      "hash": "32e1a7ff017672df6bd93f91f9bc19b0443dc3b4c82bfc26859abdcfe0fda41f",
+      "content": "/Users/prerithm/.cache/hyperframes/history/ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71/blobs/32/32e1a7ff017672df6bd93f91f9bc19b0443dc3b4c82bfc26859abdcfe0fda41f"
+    },
+    "assets/ui/ui-track.png": {
+      "hash": "87a940c066b833e1d4452899c1f79c7c6e5023a1eea5b55be95d69f16667dadf",
+      "content": "/Users/prerithm/.cache/hyperframes/history/ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71/blobs/87/87a940c066b833e1d4452899c1f79c7c6e5023a1eea5b55be95d69f16667dadf"
+    },
+    "assets/video/road-opening.mp4": {
+      "hash": "60c95efbd6243433bdb3b27d807a399adf0dfca5dbfb404bb427f417deced8d6",
+      "content": "/Users/prerithm/.cache/hyperframes/history/ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71/blobs/60/60c95efbd6243433bdb3b27d807a399adf0dfca5dbfb404bb427f417deced8d6"
+    },
+    "assets/vo/vo-1.wav": {
+      "hash": "0383d21e57cae84ece5de321824f709a5e2593892ff9194f93bca93e78162fce",
+      "content": "/Users/prerithm/.cache/hyperframes/history/ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71/blobs/03/0383d21e57cae84ece5de321824f709a5e2593892ff9194f93bca93e78162fce"
+    }
+  },
+  "revisions": {
+    "5461ada9-9097-46d7-b5c2-61b766844de1": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797151092984,
+      "endedAt": 1797151092985,
+      "files": {
+        "index.html": {
+          "before": "/Users/prerithm/.cache/hyperframes/history/ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71/blobs/e7/e769dd74875f49c433048b9acc1e1d3bfb2170c5e0ceeeac5b9a793a028925b4",
+          "after": "/Users/prerithm/.cache/hyperframes/history/ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71/blobs/eb/eb72ffd774616752874ac4cce5d53f88d86c50cfc14acb89aea79036adc80105"
+        }
+      }
+    },
+    "a2e6661b-b3da-40c2-99c3-8daa9d162a24": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797152899109,
+      "endedAt": 1797152899110,
+      "files": {
+        "index.html": {
+          "before": "/Users/prerithm/.cache/hyperframes/history/ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71/blobs/eb/eb72ffd774616752874ac4cce5d53f88d86c50cfc14acb89aea79036adc80105",
+          "after": "/Users/prerithm/.cache/hyperframes/history/ceb0fe00-390b-4ab4-a57b-f6a9da1f1f71/blobs/a0/a0729d19ce35a9fcbde946eabdbd079a566ba761ea12e9e2af58ca1e25c53707"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "5461ada9-9097-46d7-b5c2-61b766844de1",
+      "id": "f22f2d81-fa5e-468c-a828-67a09e455941"
+    },
+    "revisions": {
+      "5461ada9-9097-46d7-b5c2-61b766844de1": [
+        {
+          "id": "f22f2d81-fa5e-468c-a828-67a09e455941",
+          "scope": "project",
+          "report": "/Users/prerithm/Projects/Pothole-Tracker-Bot/brag-output-2026-12-13-135200/composition/.hyperframes/artifacts/checks/f22f2d81-fa5e-468c-a828-67a09e455941.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1797151101327,
+          "contentHash": "2f00645a4195685bdd4c1fc5cc5ecbfcd4340c4e48053207c35feb744b39b5cc",
+          "revision": "5461ada9-9097-46d7-b5c2-61b766844de1",
+          "inputFingerprint": "80227264f64ba14d986e25fbef97c675f79da7f973052d098b6de2b3ea9cc0c8",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "ee625596-1960-43c5-9b48-537e79e4bb4e",
+        "scope": "project",
+        "report": "/Users/prerithm/Projects/Pothole-Tracker-Bot/brag-output-2026-12-13-135200/composition/.hyperframes/artifacts/checks/ee625596-1960-43c5-9b48-537e79e4bb4e.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1797151003371,
+        "contentHash": "b5725891840597ed57beb299b2251c40603896944ca4f20bb65a2b4ac8b8409b",
+        "revision": null,
+        "inputFingerprint": "c31985ade6f3c0ce8ac8c881cfe511a50ce9d18e35cdea9b207ad9c73725dc24",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "fd4c05a1-9af1-45e2-9700-c76f3b41f263",
+      "completedAt": 1797152948274,
+      "output": "/Users/prerithm/Projects/Pothole-Tracker-Bot/brag-output-2026-12-13-135200/brag.mp4",
+      "status": "completed",
+      "revision": "a2e6661b-b3da-40c2-99c3-8daa9d162a24"
+    },
+    "retainedRevisions": [
+      "a2e6661b-b3da-40c2-99c3-8daa9d162a24",
+      "5461ada9-9097-46d7-b5c2-61b766844de1"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

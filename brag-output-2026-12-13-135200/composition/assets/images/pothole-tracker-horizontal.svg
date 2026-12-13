@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" fill="none">
+  <!-- Icon: Location Pin + Winding Road -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 102 228 C 68 185, 68 110, 118 68 C 154 38, 206 36, 244 62" stroke="#0B1F3A" stroke-width="10" />
+    <path d="M 272 90 C 302 134, 294 196, 250 236 L 198 282 L 154 242" stroke="#2D6E6B" stroke-width="10" />
+    <path d="M 136 196 C 110 165, 114 114, 148 88 C 174 68, 212 70, 236 92" stroke="#0B1F3A" stroke-width="8" />
+    <path d="M 236 92 C 262 118, 260 164, 230 192 C 216 205, 198 214, 182 220" stroke="#2D6E6B" stroke-width="8" />
+    <circle cx="258" cy="75" r="10" fill="#F4A925" />
+    <path d="M 188 94 C 158 102, 152 124, 182 142 C 214 160, 202 192, 146 218 C 98 240, 74 276, 80 320" stroke="#0B1F3A" stroke-width="8" />
+    <path d="M 196 96 C 174 106, 170 122, 194 138 C 224 158, 216 194, 168 224 C 130 248, 118 282, 126 320" stroke="#0B1F3A" stroke-width="6" />
+    <path d="M 204 98 C 190 108, 188 122, 208 136 C 236 156, 232 198, 192 232 C 164 256, 162 288, 178 320" stroke="#0B1F3A" stroke-width="8" />
+  </g>
+  <!-- Wordmark -->
+  <g font-family="'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="800" letter-spacing="-1.5">
+    <text x="340" y="138" font-size="88" fill="#0B1F3A">Smart</text>
+    <text x="340" y="224" font-size="88" fill="#0B1F3A">Road</text>
+    <text x="340" y="294" font-size="62" font-weight="700" letter-spacing="-0.5" fill="#2D6E6B">Management</text>
+  </g>
+</svg>

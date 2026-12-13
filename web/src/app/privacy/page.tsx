@@ -1,4 +1,23 @@
+import type { Metadata } from "next";
 import { PublicNav } from "@/components/ui/PublicNav";
+
+export const metadata: Metadata = {
+  title: "Privacy & Safety",
+  description:
+    "How Smart Road Management handles report photos, rounded public map coordinates, optional email updates, and rate-limiting.",
+  alternates: { canonical: "/privacy" },
+  openGraph: {
+    title: "Privacy & Safety | Smart Road Management",
+    description:
+      "How Smart Road Management handles report photos, rounded public map coordinates, optional email updates, and rate-limiting.",
+    url: "/privacy",
+  },
+  twitter: {
+    title: "Privacy & Safety | Smart Road Management",
+    description:
+      "How Smart Road Management handles report photos, rounded public map coordinates, optional email updates, and rate-limiting.",
+  },
+};
 
 export default function PrivacyPage() {
   return (

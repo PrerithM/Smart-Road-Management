@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Pothole Tracker — Road Intelligence &amp; Accountability</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --text-primary: #101820;
+        --text-muted: #4c5a6d;
+        --brand-blue: #1468d7;
+        --brand-blue-dark: #0f53ad;
+        --surface-canvas: #f1f3f6;
+        --border-subtle: #dce3ed;
+        --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+
+      html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background-color: var(--surface-canvas);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background-color: var(--surface-canvas);
+        background-image:
+          radial-gradient(circle at 80% 20%, rgba(20, 104, 215, 0.10) 0%, rgba(20, 104, 215, 0) 48%),
+          linear-gradient(141deg, rgba(255, 255, 255, 0.55) 3%, rgba(255, 255, 255, 0.14) 50%, rgba(223, 234, 248, 0.65) 85%),
+          linear-gradient(to right, #e5ebf3 1px, transparent 1px),
+          linear-gradient(to bottom, #e5ebf3 1px, transparent 1px);
+        background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+      }
+
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .glass-panel {
+        background: linear-gradient(144deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.88) 55%, rgba(235, 243, 253, 0.92) 100%);
+        border: 1.5px solid #ffffff;
+        box-shadow: 0 4px 12px rgba(35, 59, 85, 0.06), 0 24px 54px rgba(35, 59, 85, 0.12);
+      }
+
+      .eyebrow {
+        font-family: var(--font-mono);
+        font-size: 20px;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--brand-blue-dark);
+      }
+
+      .blue { color: var(--brand-blue-dark); }
+
+      /* Scene 1: Road Opening */
+      .s1-media {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        object-fit: cover;
+      }
+      .s1-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(16, 24, 32, 0.08) 0%, rgba(16, 24, 32, 0.52) 100%);
+      }
+      .s1-caption-card {
+        position: absolute;
+        left: 96px;
+        bottom: 88px;
+        padding: 32px 44px;
+        border-radius: 28px;
+        background: rgba(16, 24, 32, 0.84);
+        border: 1.5px solid rgba(255, 255, 255, 0.22);
+        color: #ffffff;
+      }
+      .s1-caption-title {
+        font-size: 48px;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        color: #ffffff;
+      }
+      .s1-caption-sub {
+        margin-top: 8px;
+        font-size: 28px;
+        font-weight: 500;
+        color: #dce6f5;
+      }
+
+      /* Scene 2: Accountability Problem */
+      .s2-wrap { width: 1500px; }
+      .s2-h1 {
+        margin-top: 20px;
+        font-size: 84px;
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.035em;
+        color: var(--text-primary);
+      }
+      .s2-chain {
+        margin-top: 56px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+      }
+      .chain-node {
+        border-radius: 24px;
+        padding: 28px 30px;
+      }
+      .chain-step {
+        font-family: var(--font-mono);
+        font-size: 18px;
+        color: var(--brand-blue-dark);
+      }
+      .chain-title {
+        margin-top: 10px;
+        font-size: 30px;
+        font-weight: 800;
+        color: var(--text-primary);
+      }
+      .chain-desc {
+        margin-top: 8px;
+        font-size: 22px;
+        font-weight: 500;
+        color: var(--text-muted);
+      }
+
+      /* Browser Frame for Real UI */
+      .browser-shell {
+        width: 1520px;
+        height: 860px;
+        border-radius: 30px;
+        overflow: hidden;
+        background: #ffffff;
+        border: 2px solid #ffffff;
+        box-shadow: 0 28px 70px rgba(16, 24, 32, 0.16);
+        display: flex;
+        flex-direction: column;
+      }
+      .browser-bar {
+        height: 52px;
+        background: #f6f8fb;
+        border-bottom: 1px solid #dce3ed;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 24px;
+        flex-shrink: 0;
+      }
+      .browser-dots { display: flex; gap: 10px; }
+      .b-dot { width: 14px; height: 14px; border-radius: 999px; background: #cfd8e3; }
+      .browser-url {
+        font-family: var(--font-mono);
+        font-size: 18px;
+        color: #101820;
+        background: #ffffff;
+        border: 1px solid #dce3ed;
+        padding: 6px 28px;
+        border-radius: 999px;
+      }
+      .browser-viewport {
+        position: relative;
+        flex: 1;
+        overflow: hidden;
+        background: #f1f3f6;
+      }
+      .browser-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        display: block;
+      }
+
+      /* Floating Overlay Callout */
+      .float-callout {
+        position: absolute;
+        left: 96px;
+        bottom: 64px;
+        border-radius: 26px;
+        padding: 26px 36px;
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        z-index: 10;
+      }
+      .float-title {
+        font-size: 32px;
+        font-weight: 800;
+        color: var(--text-primary);
+      }
+      .float-meta {
+        margin-top: 4px;
+        font-family: var(--font-mono);
+        font-size: 20px;
+        color: var(--brand-blue-dark);
+      }
+      .id-badge {
+        font-family: var(--font-mono);
+        font-size: 24px;
+        font-weight: 500;
+        padding: 14px 24px;
+        border-radius: 16px;
+        background: #101820;
+        color: #ffffff;
+      }
+
+      /* Scene 4: AI Scan */
+      .s4-grid {
+        width: 1560px;
+        display: grid;
+        grid-template-columns: 700px 1fr;
+        gap: 44px;
+        align-items: stretch;
+      }
+      .s4-photo-card {
+        border-radius: 36px;
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .s4-photo-frame {
+        position: relative;
+        width: 100%;
+        height: 460px;
+        border-radius: 24px;
+        overflow: hidden;
+      }
+      .s4-photo-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .s4-scan-line {
+        position: absolute;
+        left: 0; right: 0; top: 0; height: 6px;
+        background: linear-gradient(90deg, rgba(20, 104, 215, 0), #1468d7 50%, rgba(20, 104, 215, 0));
+        box-shadow: 0 0 24px 6px rgba(20, 104, 215, 0.45);
+      }
+      .s4-analysis {
+        border-radius: 36px;
+        padding: 44px 48px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .s4-h2 { margin-top: 12px; font-size: 46px; font-weight: 800; letter-spacing: -0.03em; }
+      .sev-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+      .sev-pill { border-radius: 20px; padding: 20px 22px; }
+      .sev-high { background: #fbeaf0; border: 1.5px solid #efc1d0; color: #962346; }
+      .sev-med { background: #fef5e7; border: 1.5px solid #f3d7a3; color: #855806; }
+      .sev-low { background: #e8f5ef; border: 1.5px solid #b9e2ce; color: #126b66; }
+      .sev-num { font-size: 42px; font-weight: 800; }
+      .sev-lbl { font-size: 20px; font-weight: 700; margin-top: 4px; }
+      .metric-box {
+        margin-top: 18px;
+        padding: 22px 28px;
+        border-radius: 22px;
+        background: #ffffff;
+        border: 1px solid var(--border-subtle);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .metric-k { font-size: 24px; font-weight: 700; color: var(--text-muted); }
+      .metric-v { font-family: var(--font-mono); font-size: 30px; font-weight: 500; color: var(--text-primary); }
+
+      /* Scene 5: Lifecycle Pill Strip over Real Track UI */
+      .s5-lifecycle {
+        position: absolute;
+        left: 96px;
+        right: 96px;
+        bottom: 52px;
+        border-radius: 28px;
+        padding: 26px 36px;
+        z-index: 10;
+      }
+      .s5-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+      }
+      .s5-stages {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+      .s5-step {
+        padding: 16px 22px;
+        border-radius: 16px;
+        background: #ffffff;
+        border: 1.5px solid var(--border-subtle);
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--text-primary);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .s5-step.fixed {
+        background: #e8f5ef;
+        border-color: #126b66;
+        color: #126b66;
+      }
+
+      /* Scene 7: Contractor Cards over Real Directory */
+      .s7-overlay {
+        position: absolute;
+        left: 96px;
+        right: 96px;
+        bottom: 52px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        z-index: 10;
+      }
+      .ctr-card {
+        border-radius: 28px;
+        padding: 28px 34px;
+      }
+      .ctr-top { display: flex; justify-content: space-between; align-items: flex-start; }
+      .ctr-name { font-size: 32px; font-weight: 800; color: var(--text-primary); margin-top: 4px; }
+      .ctr-meta { font-size: 22px; font-weight: 600; color: var(--text-muted); margin-top: 12px; }
+      .grade-pill {
+        padding: 10px 22px;
+        border-radius: 16px;
+        font-size: 26px;
+        font-weight: 800;
+        color: #ffffff;
+      }
+      .grade-aa { background: #126b66; }
+      .grade-cc { background: #9e2a4b; }
+
+      /* Scene 8: Outro */
+      .s8-wrap {
+        width: 1420px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .s8-quote {
+        font-size: 64px;
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.03em;
+        color: var(--text-primary);
+      }
+      .s8-logo-block {
+        margin-top: 52px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+      .s8-logo { width: 520px; height: auto; display: block; }
+      .s8-tagline { font-size: 30px; font-weight: 700; color: var(--text-muted); }
+      .s8-url {
+        font-family: var(--font-mono);
+        font-size: 24px;
+        padding: 14px 34px;
+        border-radius: 999px;
+        background: #101820;
+        color: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="77.6"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- Supporting Music Bed -->
+      <audio
+        id="bgm-1"
+        data-start="0"
+        data-duration="46"
+        data-track-index="1"
+        data-volume="0.24"
+        data-fade-in="1.0"
+        data-fade-out="2.0"
+        src="assets/music/happy-beats-business-moves-vol-10-by-ende-dot-app.mp3"
+      ></audio>
+      <audio
+        id="bgm-2"
+        data-start="44"
+        data-duration="33.6"
+        data-track-index="4"
+        data-volume="0.24"
+        data-fade-in="2.0"
+        data-fade-out="2.0"
+        src="assets/music/happy-beats-business-moves-vol-10-by-ende-dot-app.mp3"
+      ></audio>
+
+      <!-- Restrained UI SFX -->
+      <audio id="sfx-upload" data-start="25.0" data-duration="0.02" data-track-index="3" data-volume="0.18" src="assets/sfx/interface/click_003.ogg"></audio>
+      <audio id="sfx-ai-1" data-start="33.0" data-duration="0.02" data-track-index="3" data-volume="0.18" src="assets/sfx/interface/click_003.ogg"></audio>
+      <audio id="sfx-ai-2" data-start="35.2" data-duration="0.20" data-track-index="3" data-volume="0.18" src="assets/sfx/interface/switch_007.ogg"></audio>
+      <audio id="sfx-stage-1" data-start="44.2" data-duration="0.20" data-track-index="3" data-volume="0.16" src="assets/sfx/interface/switch_007.ogg"></audio>
+      <audio id="sfx-stage-2" data-start="45.6" data-duration="0.20" data-track-index="3" data-volume="0.16" src="assets/sfx/interface/switch_007.ogg"></audio>
+      <audio id="sfx-stage-3" data-start="47.0" data-duration="0.13" data-track-index="3" data-volume="0.18" src="assets/sfx/interface/bong_001.ogg"></audio>
+      <audio id="sfx-map" data-start="51.3" data-duration="0.25" data-track-index="3" data-volume="0.20" src="assets/sfx/casino/card-slide-1.ogg"></audio>
+      <audio id="sfx-ctr" data-start="65.0" data-duration="0.25" data-track-index="3" data-volume="0.18" src="assets/sfx/casino/card-slide-1.ogg"></audio>
+      <audio id="sfx-outro" data-start="73.5" data-duration="1.50" data-track-index="3" data-volume="0.16" src="assets/sfx/impact/impactBell_heavy_000.ogg"></audio>
+
+      <!-- Scene 1: A Situation Everyone Recognises (0.0s - 11.8s) -->
+      <video
+        id="s1-video"
+        class="s1-media"
+        muted
+        data-start="0"
+        data-duration="4.5"
+        data-track-index="0"
+        src="assets/video/road-opening.mp4"
+      ></video>
+      <section id="scene-1" class="clip" data-start="0" data-duration="11.8" data-track-index="0">
+        <img
+          id="s1-road-illu"
+          class="s1-media"
+          src="assets/images/bengaluru-road-hazard.png"
+          alt="Bengaluru urban road hazard"
+        />
+        <div class="s1-scrim"></div>
+        <div id="s1-caption" class="s1-caption-card">
+          <div class="s1-caption-title">An everyday problem.</div>
+          <div class="s1-caption-sub">An unanswered question.</div>
+        </div>
+      </section>
+
+      <!-- Scene 2: Introduce the Real Problem (11.8s - 20.6s) -->
+      <section id="scene-2" class="clip" data-start="11.8" data-duration="8.8" data-track-index="0">
+        <div class="s2-wrap">
+          <div id="s2-eyebrow" class="eyebrow">SMART ROAD MANAGEMENT · POTHOLE TRACKER</div>
+          <h1 id="s2-l1" class="s2-h1">Potholes aren't just a road problem.</h1>
+          <div id="s2-l2" class="s2-h1" style="margin-top: 8px;">They're an <span class="blue">accountability</span> problem.</div>
+
+          <div class="s2-chain">
+            <div id="c-1" class="glass-panel chain-node">
+              <div class="chain-step">01 · CITIZEN</div>
+              <div class="chain-title">Reports hazard</div>
+              <div class="chain-desc">Photo &amp; exact GPS pin</div>
+            </div>
+            <div id="c-2" class="glass-panel chain-node">
+              <div class="chain-step">02 · AUTHORITY</div>
+              <div class="chain-title">Verifies &amp; schedules</div>
+              <div class="chain-desc">Transparent municipal triage</div>
+            </div>
+            <div id="c-3" class="glass-panel chain-node">
+              <div class="chain-step">03 · CONTRACTOR</div>
+              <div class="chain-title">Owns the corridor</div>
+              <div class="chain-desc">Measurable repair record</div>
+            </div>
+            <div id="c-4" class="glass-panel chain-node">
+              <div class="chain-step">04 · OUTCOME</div>
+              <div class="chain-title">Lasting roads</div>
+              <div class="chain-desc">Quality tracked publicly</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 3: Report It. Make It Visible. (20.6s - 29.6s) -->
+      <section id="scene-3" class="clip" data-start="20.6" data-duration="9.0" data-track-index="0">
+        <div id="s3-browser" class="browser-shell">
+          <div class="browser-bar">
+            <div class="browser-dots"><span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span></div>
+            <div class="browser-url">smartroadmanagement.prerith.dev/report</div>
+            <div style="width: 60px;"></div>
+          </div>
+          <div class="browser-viewport">
+            <img id="s3-ui" class="browser-img" data-layout-allow-overflow src="assets/ui/ui-report.png" alt="Pothole Tracker Report Interface" />
+          </div>
+        </div>
+        <div id="s3-callout" class="glass-panel float-callout">
+          <div>
+            <div class="float-title">Report a road hazard.</div>
+            <div class="float-meta">12.9756, 77.6066 · MG Road Corridor</div>
+          </div>
+          <div id="s3-id" class="id-badge">PT-2026-8F4K2</div>
+        </div>
+      </section>
+
+      <!-- Scene 4: AI Turns a Photograph into Road Intelligence (29.6s - 41.2s) -->
+      <section id="scene-4" class="clip" data-start="29.6" data-duration="11.6" data-track-index="0">
+        <div class="s4-grid">
+          <div id="s4-left" class="glass-panel s4-photo-card">
+            <div class="s4-photo-frame">
+              <img src="assets/images/sample-road.png" alt="Submitted road damage photograph" />
+              <div id="s4-scan" class="s4-scan-line"></div>
+            </div>
+            <div class="metric-box" style="margin-top: 0;">
+              <span class="metric-k" style="font-size: 20px;">MG Road &amp; Central Business District</span>
+              <span class="metric-v" style="font-size: 20px;">12.9756, 77.6066</span>
+            </div>
+          </div>
+
+          <div id="s4-right" class="glass-panel s4-analysis">
+            <div>
+              <div class="eyebrow">GOOGLE GEMINI VISION AI</div>
+              <h2 class="s4-h2">Photographs turned into road intelligence.</h2>
+            </div>
+
+            <div id="s4-sevs" class="sev-row">
+              <div class="sev-pill sev-high">
+                <div class="sev-num">1</div>
+                <div class="sev-lbl">High</div>
+              </div>
+              <div class="sev-pill sev-med">
+                <div class="sev-num">1</div>
+                <div class="sev-lbl">Medium</div>
+              </div>
+              <div class="sev-pill sev-low">
+                <div class="sev-num">0</div>
+                <div class="sev-lbl">Low</div>
+              </div>
+            </div>
+
+            <div id="s4-psi" class="metric-box">
+              <span class="metric-k">Pothole Severity Index (PSI)</span>
+              <span class="metric-v blue">46.0 · High</span>
+            </div>
+
+            <div id="s4-corridor" class="metric-box">
+              <span class="metric-k">Matched Corridor</span>
+              <span class="metric-v">MG Road &amp; CBD</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 5: Follow What Happens Next (41.2s - 51.2s) -->
+      <section id="scene-5" class="clip" data-start="41.2" data-duration="10.0" data-track-index="0">
+        <div id="s5-browser" class="browser-shell">
+          <div class="browser-bar">
+            <div class="browser-dots"><span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span></div>
+            <div class="browser-url">smartroadmanagement.prerith.dev/track?id=PT-2026-S0008</div>
+            <div style="width: 60px;"></div>
+          </div>
+          <div class="browser-viewport">
+            <img id="s5-ui" class="browser-img" data-layout-allow-overflow src="assets/ui/ui-track.png" alt="Pothole Tracker Lifecycle Tracking" />
+          </div>
+        </div>
+
+        <div id="s5-bar" class="glass-panel s5-lifecycle">
+          <div class="s5-top">
+            <div class="float-title">From report to resolution.</div>
+            <div class="eyebrow">REPORT PT-2026-S0008 · LIVE TIMELINE</div>
+          </div>
+          <div class="s5-stages">
+            <div id="st-1" class="s5-step"><span>1. Reported</span><span>✓</span></div>
+            <div id="st-2" class="s5-step"><span>2. Verified</span><span>✓</span></div>
+            <div id="st-3" class="s5-step"><span>3. Scheduled</span><span>✓</span></div>
+            <div id="st-4" class="s5-step fixed"><span>4. Fixed</span><span>✓</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 6: See Your City's Road Conditions (51.2s - 62.2s) -->
+      <section id="scene-6" class="clip" data-start="51.2" data-duration="11.0" data-track-index="0">
+        <div id="s6-browser" class="browser-shell">
+          <div class="browser-bar">
+            <div class="browser-dots"><span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span></div>
+            <div class="browser-url">smartroadmanagement.prerith.dev/map</div>
+            <div style="width: 60px;"></div>
+          </div>
+          <div class="browser-viewport">
+            <img id="s6-map-1" class="browser-img" data-layout-allow-overflow src="assets/ui/ui-map.png" alt="Public City Road Map" />
+            <img id="s6-map-2" class="browser-img" data-layout-allow-overflow style="position:absolute; inset:0;" src="assets/ui/ui-map-selected.png" alt="Public Map Selected Report Details" />
+          </div>
+        </div>
+
+        <div id="s6-callout" class="glass-panel float-callout">
+          <div>
+            <div class="float-title">Public city dashboard.</div>
+            <div class="float-meta">One citizen reports a pothole. The entire city gains visibility.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 7: Accountability Through Contractor Performance (62.2s - 70.6s) -->
+      <section id="scene-7" class="clip" data-start="62.2" data-duration="8.4" data-track-index="0">
+        <div id="s7-browser" class="browser-shell">
+          <div class="browser-bar">
+            <div class="browser-dots"><span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span></div>
+            <div class="browser-url">smartroadmanagement.prerith.dev/contractors</div>
+            <div style="width: 60px;"></div>
+          </div>
+          <div class="browser-viewport">
+            <img id="s7-ui" class="browser-img" data-layout-allow-overflow src="assets/ui/ui-contractors.png" alt="Contractor PSI Ratings" />
+          </div>
+        </div>
+
+        <div class="s7-overlay">
+          <div id="s7-c1" class="glass-panel ctr-card">
+            <div class="ctr-top">
+              <div>
+                <div class="eyebrow">ILLUSTRATIVE CORRIDOR · CTR-01</div>
+                <div class="ctr-name">Apex Civil Works</div>
+              </div>
+              <div class="grade-pill grade-aa">AA</div>
+            </div>
+            <div class="ctr-meta">Score: 88.5 / 100 · Avg fix time: 2.9 days</div>
+          </div>
+
+          <div id="s7-c2" class="glass-panel ctr-card">
+            <div class="ctr-top">
+              <div>
+                <div class="eyebrow">MEASURE PERFORMANCE · REWARD QUALITY</div>
+                <div class="ctr-name">Deccan Asphalt Co</div>
+              </div>
+              <div class="grade-pill grade-cc">CC</div>
+            </div>
+            <div class="ctr-meta">Score: 44.0 / 100 · Avg fix time: 8.4 days</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 8: Closing Vision and Brand (70.6s - 77.6s) -->
+      <section id="scene-8" class="clip" data-start="70.6" data-duration="7.0" data-track-index="0">
+        <div class="s8-wrap">
+          <h2 id="s8-quote" class="s8-quote">
+            Maintaining good roads should be <span class="blue">measurable, expected, and rewarded.</span>
+          </h2>
+          <div id="s8-logo" class="s8-logo-block">
+            <img class="s8-logo" src="assets/images/pothole-tracker-horizontal.svg" alt="Pothole Tracker" />
+            <div class="s8-tagline">Smarter Road Maintenance, Right at Your Fingertips.</div>
+            <div class="s8-url">smartroadmanagement.prerith.dev</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // Scene 1 (0.0 - 11.8s)
+      tl.set("#s1-video", { opacity: 1 }, 0);
+      tl.set("#s1-road-illu", { opacity: 0, scale: 1.07 }, 0);
+      tl.to("#s1-road-illu", { opacity: 1, duration: 1.0, ease: "power2.out" }, 3.2);
+      tl.to("#s1-road-illu", { scale: 1.0, duration: 8.2, ease: "none" }, 3.2);
+      tl.fromTo("#s1-caption", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 5.6);
+      tl.to("#scene-1", { opacity: 0, duration: 0.4, ease: "power2.in" }, 11.4);
+
+      // Scene 2 (11.8 - 20.6s)
+      tl.fromTo("#s2-eyebrow", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 11.9);
+      tl.fromTo("#s2-l1", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 12.1);
+      tl.fromTo("#s2-l2", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 13.4);
+      tl.fromTo("#c-1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 15.0);
+      tl.fromTo("#c-2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 15.6);
+      tl.fromTo("#c-3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 16.2);
+      tl.fromTo("#c-4", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 16.8);
+      tl.to("#scene-2", { opacity: 0, duration: 0.35, ease: "power2.in" }, 20.25);
+
+      // Scene 3 (20.6 - 29.6s)
+      tl.fromTo("#s3-browser", { opacity: 0, y: 30, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "power3.out" }, 20.7);
+      tl.fromTo("#s3-ui", { scale: 1.0, y: 0 }, { scale: 1.08, y: -24, duration: 6.5, ease: "power1.inOut" }, 21.5);
+      tl.fromTo("#s3-callout", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 22.8);
+      tl.fromTo("#s3-id", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, 26.2);
+      tl.to("#scene-3", { opacity: 0, duration: 0.35, ease: "power2.in" }, 29.25);
+
+      // Scene 4 (29.6 - 41.2s)
+      tl.fromTo("#s4-left", { opacity: 0, x: -32 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 29.7);
+      tl.fromTo("#s4-right", { opacity: 0, x: 32 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 29.8);
+      tl.fromTo("#s4-scan", { y: 0, opacity: 0.95 }, { y: 454, opacity: 0, duration: 1.4, ease: "power1.inOut" }, 30.8);
+      tl.fromTo("#s4-sevs", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 33.0);
+      tl.fromTo("#s4-psi", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 35.2);
+      tl.fromTo("#s4-corridor", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 36.8);
+      tl.to("#scene-4", { opacity: 0, duration: 0.35, ease: "power2.in" }, 40.85);
+
+      // Scene 5 (41.2 - 51.2s)
+      tl.fromTo("#s5-browser", { opacity: 0, y: 30, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "power3.out" }, 41.3);
+      tl.fromTo("#s5-ui", { scale: 1.0, y: 0 }, { scale: 1.06, y: -40, duration: 7.5, ease: "power1.inOut" }, 42.0);
+      tl.fromTo("#s5-bar", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 42.4);
+      tl.fromTo("#st-1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 43.2);
+      tl.fromTo("#st-2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 44.2);
+      tl.fromTo("#st-3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 45.6);
+      tl.fromTo("#st-4", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 47.0);
+      tl.to("#scene-5", { opacity: 0, duration: 0.35, ease: "power2.in" }, 50.85);
+
+      // Scene 6 (51.2 - 62.2s)
+      tl.fromTo("#s6-browser", { opacity: 0, y: 28, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "power3.out" }, 51.3);
+      tl.set("#s6-map-2", { opacity: 0 }, 51.2);
+      tl.fromTo("#s6-map-1", { scale: 1.08 }, { scale: 1.0, duration: 5.0, ease: "power1.out" }, 51.5);
+      tl.to("#s6-map-2", { opacity: 1, duration: 0.7, ease: "power2.inOut" }, 56.2);
+      tl.fromTo("#s6-map-2", { scale: 1.0 }, { scale: 1.04, duration: 5.6, ease: "none" }, 56.2);
+      tl.fromTo("#s6-callout", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 52.8);
+      tl.to("#scene-6", { opacity: 0, duration: 0.35, ease: "power2.in" }, 61.85);
+
+      // Scene 7 (62.2 - 70.6s)
+      tl.fromTo("#s7-browser", { opacity: 0, y: 28, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "power3.out" }, 62.3);
+      tl.fromTo("#s7-ui", { scale: 1.0, y: 0 }, { scale: 1.05, y: -30, duration: 6.5, ease: "power1.inOut" }, 62.8);
+      tl.fromTo("#s7-c1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 64.5);
+      tl.fromTo("#s7-c2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 65.4);
+      tl.to("#scene-7", { opacity: 0, duration: 0.35, ease: "power2.in" }, 70.25);
+
+      // Scene 8 (70.6 - 77.6s)
+      tl.fromTo("#s8-quote", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 70.7);
+      tl.fromTo("#s8-logo", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 73.5);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

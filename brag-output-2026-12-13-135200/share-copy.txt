@@ -1,0 +1,3 @@
+Potholes aren't just a road problem—they're an accountability problem. Pothole Tracker turns everyday citizen reports into Gemini Vision AI severity scores, live 4-stage repair tracking, a public city dashboard, and measurable AAA–C contractor ratings.
+
+https://smartroadmanagement.prerith.dev
