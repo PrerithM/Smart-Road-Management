@@ -1,5 +1,11 @@
-# WhatsApp Cloud API credentials
-WHATSAPP_ACCESS_TOKEN="your_whatsapp_access_token_here"
-
 # Google Gemini API credentials
 GEMINI_API_KEY="your_gemini_api_key_here"
+
+# Dashboard admin password auth
+DASHBOARD_PASSWORD="your_secure_dashboard_password"
+
+# Cloudflare Turnstile secret (optional in local dev)
+TURNSTILE_SECRET_KEY=""
+
+# Resend API key (for citizen confirmation & status update emails)
+RESEND_API_KEY=""

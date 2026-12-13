@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Pothole Tracker AI — Symbol (Color)</title>
+  <g id="symbol">
+    <!-- Four city-block quadrants with r=8 curb fillets (Civic Cobalt cobalt-600) -->
+    <g id="roadbed" fill="#1f6ac1">
+      <path d="M 60 28 H 102 A 8 8 0 0 1 110 36 V 79.2 A 52 52 0 0 0 79.2 110 H 36 A 8 8 0 0 1 28 102 V 60 A 32 32 0 0 1 60 28 Z"/>
+      <path d="M 154 28 H 196 A 32 32 0 0 1 228 60 V 102 A 8 8 0 0 1 220 110 H 176.8 A 52 52 0 0 0 146 79.2 V 36 A 8 8 0 0 1 154 28 Z"/>
+      <path d="M 228 154 V 196 A 32 32 0 0 1 196 228 H 154 A 8 8 0 0 1 146 220 V 176.8 A 52 52 0 0 0 176.8 146 H 220 A 8 8 0 0 1 228 154 Z"/>
+      <path d="M 102 228 H 60 A 32 32 0 0 1 28 196 V 154 A 8 8 0 0 1 36 146 H 79.2 A 52 52 0 0 0 110 176.8 V 220 A 8 8 0 0 1 102 228 Z"/>
+      <!-- 4-way cardinal road-marking ticks -->
+      <rect x="123" y="34" width="10" height="22" rx="5"/>
+      <rect x="123" y="200" width="10" height="22" rx="5"/>
+      <rect x="34" y="123" width="22" height="10" rx="5"/>
+      <rect x="200" y="123" width="22" height="10" rx="5"/>
+    </g>
+    <!-- Central measured breach / datum (Hazard Crimson crimson-600) -->
+    <circle id="datum" cx="128" cy="128" r="24" fill="#c0272d"/>
+  </g>
+</svg>

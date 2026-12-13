@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><title>Smart Road Management</title><rect width="256" height="256" rx="57.6" fill="#0B1F3A"/><g transform="translate(15.07 20.96) scale(0.841)" fill="none">
+  <!-- Location Pin + Winding Road Symbol (Small-Size Cut <= 24px) -->
+  <g transform="translate(8.4 2.8) scale(0.684)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 102 228 C 68 185, 68 110, 118 68 C 154 38, 206 36, 244 62" stroke="#ffffff" stroke-width="14" />
+    <path d="M 272 90 C 302 134, 294 196, 250 236 L 198 282 L 154 242" stroke="#ffffff" stroke-width="14" />
+    <circle cx="258" cy="75" r="14" fill="#ffffff" />
+    <path d="M 188 94 C 158 102, 152 124, 182 142 C 214 160, 202 192, 146 218 C 98 240, 74 276, 80 320" stroke="#ffffff" stroke-width="12" />
+    <path d="M 204 98 C 190 108, 188 122, 208 136 C 236 156, 232 198, 192 232 C 164 256, 162 288, 178 320" stroke="#ffffff" stroke-width="12" />
+  </g>
+</g></svg>

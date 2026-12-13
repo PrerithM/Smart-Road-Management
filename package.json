@@ -5,7 +5,8 @@
   "type": "module",
   "main": "src/index.js",
   "scripts": {
-    "test": "node test_bot.mjs",
+    "test": "node tests/bot.test.mjs",
+    "test:e2e": "node tests/e2e-db.test.mjs",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy"
   },
@@ -20,6 +21,6 @@
   "author": "Prerith M",
   "license": "MIT",
   "devDependencies": {
-    "wrangler": "^3.100.0"
+    "wrangler": "^4.170.0"
   }
 }

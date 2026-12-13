@@ -3,12 +3,14 @@ main = "src/index.js"
 compatibility_date = "2024-04-03"
 
 [vars]
-WHATSAPP_PHONE_NUMBER_ID = "1199526806585552"
-WHATSAPP_VERIFY_TOKEN = "pothole_tracker_token_2026"
+CITY_NAME = "Bengaluru"
+PUBLIC_APP_URL = "https://smartroadmanagement.prerith.dev"
+EMAIL_FROM = "Smart Road Management <noreply@mail.prerith.dev>"
 
-[[kv_namespaces]]
-binding = "POTHOLE_KV"
-id = "a28669e7368d456a9fdaf7d1b2a631b5"
+[[d1_databases]]
+binding = "POTHOLE_DB"
+database_name = "pothole-tracker-db"
+database_id = "430dcf4f-b1c8-4bc8-844b-a04b65b0f9a6"
 
 [[r2_buckets]]
 binding = "POTHOLE_R2"
@@ -16,3 +18,12 @@ bucket_name = "pothole-images"
 
 [ai]
 binding = "AI"
+
+[assets]
+directory = "./web/out"
+binding = "ASSETS"
+not_found_handling = "404-page"
+
+[observability.logs]
+enabled = true
+invocation_logs = true

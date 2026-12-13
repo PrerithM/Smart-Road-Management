@@ -1,0 +1,13 @@
+User-Agent: *
+Allow: /
+Allow: /report
+Allow: /map
+Allow: /track
+Allow: /contractors
+Allow: /about
+Allow: /privacy
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /login
+
+Sitemap: https://smartroadmanagement.prerith.dev/sitemap.xml

@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+:root {
+  --text-primary: #101820;
+  --text-muted: #4c5a6d;
+  --brand-blue: #1468d7;
+  --brand-deep: #222b38;
+  --brand-tint: #eaf2ff;
+  --surface-white: #ffffff;
+  --surface-canvas: #f1f3f6;
+  --border-subtle: #dce3ed;
+
+  --severity-aaa: #168662;
+  --severity-aa: #19847e;
+  --severity-a: #286dbd;
+  --severity-b: #94650c;
+  --severity-c: #b6532c;
+  --severity-failed: #ab3155;
+}
+
+@theme inline {
+  --font-sans: var(--font-manrope), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-dm-mono), monospace;
+  --font-brand: var(--font-jakarta), var(--font-manrope), sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-manrope), -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle 64px architectural grid from Figma Hero */
+.hero-grid-bg {
+  background-color: var(--surface-canvas);
+  background-image:
+    linear-gradient(141deg, rgba(255, 255, 255, 0.45) 3%, rgba(255, 255, 255, 0.14) 50%, rgba(223, 234, 248, 0.58) 80%),
+    linear-gradient(to right, #eef2f7 1px, transparent 1px),
+    linear-gradient(to bottom, #eef2f7 1px, transparent 1px);
+  background-size: 100% 100%, 64px 64px, 64px 64px;
+}
+
+.canvas-gradient-bg {
+  background-color: var(--surface-canvas);
+  background-image: linear-gradient(133deg, rgba(255, 255, 255, 0.35) 3%, rgba(255, 255, 255, 0.12) 50%, rgba(232, 239, 248, 0.58) 80%);
+}
+
+/* Figma frosted glass surface */
+.glass-panel {
+  background: linear-gradient(144deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.72) 50%, rgba(228, 238, 252, 0.78) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 1px 4px rgba(35, 59, 85, 0.04),
+    0 6px 17px rgba(35, 59, 85, 0.09),
+    inset 0 1px 2.4px rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+}
+
+.glass-nav {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.72) 45%, rgba(228, 234, 243, 0.78) 100%);
+  border: 1.15px solid rgba(255, 255, 255, 0.98);
+  box-shadow:
+    0 3px 12px rgba(35, 59, 85, 0.08),
+    inset 0 1px 2.4px rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px);
+}
+
+/* Figma primary dark pill button */
+.btn-primary-pill {
+  background: linear-gradient(180deg, #4a535e 0%, #303741 36%, #191f28 100%);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow:
+    0 2px 3px rgba(35, 59, 85, 0.19),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.29);
+  color: #ffffff;
+  border-radius: 22px;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), filter 150ms ease;
+}
+
+.btn-primary-pill:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.btn-primary-pill:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Figma secondary frosted pill button */
+.btn-secondary-pill {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(241, 243, 246, 0.85) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 2px 3px rgba(35, 59, 85, 0.06),
+    inset 0 1px 1.7px rgba(255, 255, 255, 0.75);
+  color: var(--brand-deep);
+  border-radius: 22px;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease;
+}
+
+.btn-secondary-pill:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.font-mono-code {
+  font-family: var(--font-dm-mono), monospace;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

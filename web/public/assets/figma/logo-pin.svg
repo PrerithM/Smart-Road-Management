@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="40.6803" height="52" viewBox="0 0 40.6803 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Location pin and winding road">
+<path id="Outer pin &#194;&#183; Navy" d="M5.30614 33.9592C-0.707463 26.3537 -0.707463 13.0884 8.13607 5.65986C14.5034 0.353741 23.7007 -6.43881e-07 30.4218 4.59864" stroke-width="1.76871" stroke-linecap="round" stroke-linejoin="round" stroke="#0B1F3A"/>
+<path id="Outer pin &#194;&#183; Teal" d="M35.3742 9.55102C40.6803 17.3333 39.2653 28.2993 31.483 35.3741L22.2857 43.5102L14.5034 36.4354" stroke-width="1.76871" stroke-linecap="round" stroke-linejoin="round" stroke="#2D6E6B"/>
+<path id="Inner pin &#194;&#183; Navy" d="M11.3197 28.2993C6.72111 22.8163 7.42859 13.7959 13.4422 9.19728C18.0408 5.65986 24.7619 6.01361 29.0068 9.90476" stroke-width="1.41497" stroke-linecap="round" stroke-linejoin="round" stroke="#0B1F3A"/>
+<path id="Inner pin &#194;&#183; Teal" d="M29.0068 9.90476C33.6054 14.5034 33.2517 22.6395 27.9456 27.5918C25.4694 29.8912 22.2857 31.483 19.4558 32.5442" stroke-width="1.41497" stroke-linecap="round" stroke-linejoin="round" stroke="#2D6E6B"/>
+<path id="Amber accent" d="M32.898 8.66667C33.8748 8.66667 34.6667 7.87479 34.6667 6.89796C34.6667 5.92113 33.8748 5.12925 32.898 5.12925C31.9211 5.12925 31.1293 5.92113 31.1293 6.89796C31.1293 7.87479 31.9211 8.66667 32.898 8.66667Z" fill="#F4A925"/>
+<path id="Road &#194;&#183; Left edge" d="M20.517 10.2585C15.2109 11.6735 14.1497 15.5646 19.4558 18.7483C25.1157 21.932 22.9932 27.5918 13.0885 32.1905C4.59865 36.0816 0.353757 42.449 1.41498 50.2313" stroke-width="1.41497" stroke-linecap="round" stroke-linejoin="round" stroke="#0B1F3A"/>
+<path id="Road &#194;&#183; Center line" d="M21.932 10.6122C18.0408 12.381 17.3333 15.2109 21.5782 18.0408C26.8844 21.5782 25.4694 27.9456 16.9796 33.2517C10.2585 37.4966 8.13606 43.5102 9.55103 50.2313" stroke-width="1.06122" stroke-linecap="round" stroke-linejoin="round" stroke="#0B1F3A"/>
+<path id="Road &#194;&#183; Right edge" d="M23.347 10.966C20.8708 12.7347 20.517 15.2109 24.0544 17.6871C29.0068 21.2245 28.2993 28.6531 21.2245 34.6667C16.2721 38.9116 15.9184 44.5714 18.7483 50.2313" stroke-width="1.41497" stroke-linecap="round" stroke-linejoin="round" stroke="#0B1F3A"/>
+</g>
+</svg>

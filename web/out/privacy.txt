@@ -1,0 +1,29 @@
+1:"$Sreact.fragment"
+2:I[7121,[],""]
+3:I[4581,[],""]
+4:"static/chunks/743-c90235f484ff2090.js"
+5:"static/chunks/app/privacy/page-cd305172f700a5f3.js"
+6:I[8945,["743","$4","877","$5"],"PublicNav"]
+7:"static/chunks/app/not-found-5a265747736a7f61.js"
+8:I[8500,["743","$4","345","$7"],""]
+c:I[484,[],"OutletBoundary"]
+d:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[484,[],"$f"]
+12:"MetadataBoundary"
+13:I[484,[],"$12"]
+15:I[7123,[],"default",1]
+:HL["/_next/static/media/0e96d314a90a6138-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/636a5ac981f94f8b-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/8760c4774489e4ba-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/b7ea2ab4a8ad1f81-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/css/2b4e76afc8799644.css","style"]
+a:X
+b:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"canvas-gradient-bg min-h-screen pb-16 pt-4","children":[["$","$L6",null,{"active":"home"}],["$","main",null,{"className":"mx-auto mt-10 max-w-[820px] px-4","children":["$","div",null,{"className":"glass-panel rounded-[28px] p-8 sm:p-10","children":[["$","p",null,{"className":"font-mono-code text-[11px] text-[#1468d7] uppercase","children":"PRIVACY & SAFETY"}],["$","h1",null,{"className":"mt-2 text-[34px] font-extrabold tracking-[-0.03em] text-[#101820]","children":"How we handle report data"}],["$","ul",null,{"className":"mt-5 space-y-3 text-[15px] leading-relaxed text-[#4c5a6d] list-disc pl-5","children":[["$","li",null,{"children":"Public map pins use rounded coordinates and never display personal contact details."}],["$","li",null,{"children":"Optional email addresses are stored in a separate table from public report records and used solely to send confirmation and repair status updates."}],["$","li",null,{"children":"Uploaded road photos are stored in Cloudflare R2 for municipal verification. Please avoid capturing faces or vehicle number plates when taking photos."}],["$","li",null,{"children":"IP addresses are hashed solely for spam rate-limiting and are never exposed publicly."}]]}]]}]}]]}],null,["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":false,"v":null}}]]
+9:[["children",{"s":"privacy","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$a"},"c":"$Qb"}]]
+0:{"P":null,"c":["","privacy"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/2b4e76afc8799644.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"__variable_ee8384 __variable_f9c3d4 __variable_4b2068","children":["$","body",null,{"className":"min-h-screen antialiased selection:bg-[#1468d7] selection:text-white","children":["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"canvas-gradient-bg min-h-screen flex flex-col pt-4","children":[["$","$L6",null,{"active":"home"}],["$","main",null,{"className":"flex-1 flex items-center justify-center px-4","children":["$","div",null,{"className":"glass-panel rounded-[28px] p-8 sm:p-10 max-w-[460px] text-center","children":[["$","span",null,{"className":"font-mono-code text-[12px] font-bold uppercase tracking-wider text-[#1468d7]","children":"404 · NOT FOUND"}],["$","h1",null,{"className":"mt-2 text-[32px] font-extrabold tracking-[-0.03em] text-[#101820]","children":"Page not found"}],["$","p",null,{"className":"mt-2 text-[14px] font-medium text-[#4c5a6d]","children":"The page you requested does not exist. Return to the home page or open the public map."}],["$","div",null,{"className":"mt-6 flex items-center justify-center gap-3","children":[["$","$L8",null,{"href":"/","className":"btn-primary-pill inline-flex h-[42px] items-center px-5 text-[13px] font-bold","children":"Back to home"}],["$","$L8",null,{"href":"/map","className":"btn-secondary-pill inline-flex h-[42px] items-center px-5 text-[13px] font-bold","children":"Public map"}]]}]]}]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}],"p":false,"v":null},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$L10",null,{"children":"$L11"}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":"$L14"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$15",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"JBce9JhE5GC0kXFva0lVJ"}
+a:C
+11:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f1f3f6"}]]
+16:I[6869,[],"IconMark"]
+e:null
+14:[["$","title","0",{"children":"Pothole Tracker — Community Road Reporting & City Operations"}],["$","meta","1",{"name":"description","content":"Upload a road photo, pin the pothole, get an instant AI PSI severity grade, and track municipal repairs live."}],["$","link","2",{"rel":"icon","href":"/favicon.ico","sizes":"any"}],["$","link","3",{"rel":"icon","href":"/favicon.svg","type":"image/svg+xml"}],["$","link","4",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png","sizes":"180x180"}],["$","$L16","5",{}]]
