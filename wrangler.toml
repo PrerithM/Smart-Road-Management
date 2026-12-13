@@ -1,4 +1,4 @@
-name = "pothole-tracker"
+name = "smart-road-management"
 main = "src/index.js"
 compatibility_date = "2024-04-03"
 
@@ -9,12 +9,12 @@ EMAIL_FROM = "Smart Road Management <noreply@mail.prerith.dev>"
 
 [[d1_databases]]
 binding = "POTHOLE_DB"
-database_name = "pothole-tracker-db"
+database_name = "smart-road-management-db"
 database_id = "430dcf4f-b1c8-4bc8-844b-a04b65b0f9a6"
 
 [[r2_buckets]]
 binding = "POTHOLE_R2"
-bucket_name = "pothole-images"
+bucket_name = "smart-road-management-images"
 
 [ai]
 binding = "AI"
