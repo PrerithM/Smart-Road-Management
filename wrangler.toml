@@ -9,12 +9,12 @@ EMAIL_FROM = "Smart Road Management <noreply@mail.prerith.dev>"
 
 [[d1_databases]]
 binding = "POTHOLE_DB"
-database_name = "smart-road-management-db"
+database_name = "pothole-tracker-db"
 database_id = "430dcf4f-b1c8-4bc8-844b-a04b65b0f9a6"
 
 [[r2_buckets]]
 binding = "POTHOLE_R2"
-bucket_name = "smart-road-management-images"
+bucket_name = "pothole-images"
 
 [ai]
 binding = "AI"
